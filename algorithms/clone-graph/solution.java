@@ -1,32 +1,45 @@
+/*
+// Definition for a Node.
+class Node {
+    public int val;
+    public List<Node> neighbors;
+    public Node() {
+        val = 0;
+        neighbors = new ArrayList<Node>();
+    }
+    public Node(int _val) {
+        val = _val;
+        neighbors = new ArrayList<Node>();
+    }
+    public Node(int _val, ArrayList<Node> _neighbors) {
+        val = _val;
+        neighbors = _neighbors;
+    }
+}
+*/
+
 class Solution {
-    public int climbStairs(int n, int[] costs) {
-       
-        long[] dp = new long[n + 1];
-        
-        
-        dp[0] = 0;
-        
-       
-        for (int j = 1; j <= n; j++) {
-            long minCost = Long.MAX_VALUE;
-            
-           
-            for (int k = 1; k <= 3; k++) {
-                int i = j - k;
-                
-                
-                if (i >= 0) {
-               
-                    long cost = dp[i] + costs[j - 1] + (long)(j - i) * (j - i);
-                    
-                    
-                    minCost = Math.min(minCost, cost);
-                }
-            }
-         
-            dp[j] = minCost;
+    private Map<Node, Node> map = new HashMap<>();
+
+    public Node cloneGraph(Node node) {
+        if (node == null) {
+            return null;
         }
- 
-        return (int) dp[n];
+
+        // If we already cloned this node, return the copy
+        if (map.containsKey(node)) {
+            return map.get(node);
+        }
+
+        // Create the clone and store it in the map
+        Node clone = new Node(node.val);
+        map.put(node, clone);
+
+        // Clone all neighbors using a for-each loop
+        for (Node neighbor : node.neighbors) {
+            clone.neighbors.add(cloneGraph(neighbor));
+        }
+
+        return clone;
     }
 }
