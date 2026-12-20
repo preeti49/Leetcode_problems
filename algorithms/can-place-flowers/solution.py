@@ -1,15 +1,30 @@
 class Solution(object):
-    def kidsWithCandies(self, candies, extraCandies):
+    def canPlaceFlowers(self, flowerbed, n):
         """
-        :type candies: List[int]
-        :type extraCandies: int
-        :rtype: List[bool]
+        :type flowerbed: List[int]
+        :type n: int
+        :rtype: bool
         """
-        maximum = max(candies)
-        result = []
-        for candy in candies:
-            if (candy+extraCandies)>=maximum:
-                result.append(True)
+        if n == 0:
+            return True
+
+        i = 0
+        while i < len(flowerbed):
+            if flowerbed[i] == 1:
+                i += 2
             else:
-                result.append(False)
-        return result
+                empty_left = (i == 0) or (flowerbed[i - 1] == 0)
+                empty_right = (i == len(flowerbed) - 1) or (flowerbed[i + 1] == 0)
+
+                if empty_left and empty_right:
+                    flowerbed[i] = 1
+                    n -= 1
+                    if n == 0:
+                        return True
+                    i += 2
+                else:
+                    i += 1
+
+        return False
+
+        
