@@ -1,18 +1,16 @@
+import math
 class Solution(object):
-    def calculateScore(self, word, chars, limits):
+    def gcdOfStrings(self, str1, str2):
         """
-        :type word: str
-        :type chars: str
-        :type limits: List[int]
-        :rtype: int
+        :type str1: str
+        :type str2: str
+        :rtype: str
         """
-        remaining = {c: lim for c, lim in zip(chars, limits)}
-        score = 0
+        if (str1 + str2) != (str2 + str1):
+             return ""
+        a, b = len(str1), len(str2)
+        while b:
+          a, b = b, a % b
+        return str1[:a]
 
-        for ch in word:
-            if remaining.get(ch, 0) > 0:
-                score += 1
-                remaining[ch] -= 1
-
-        return score 
         
