@@ -1,16 +1,15 @@
-import math
 class Solution(object):
-    def gcdOfStrings(self, str1, str2):
+    def kidsWithCandies(self, candies, extraCandies):
         """
-        :type str1: str
-        :type str2: str
-        :rtype: str
+        :type candies: List[int]
+        :type extraCandies: int
+        :rtype: List[bool]
         """
-        if (str1 + str2) != (str2 + str1):
-             return ""
-        a, b = len(str1), len(str2)
-        while b:
-          a, b = b, a % b
-        return str1[:a]
-
-        
+        maximum = max(candies)
+        result = []
+        for candy in candies:
+            if (candy+extraCandies)>=maximum:
+                result.append(True)
+            else:
+                result.append(False)
+        return result
