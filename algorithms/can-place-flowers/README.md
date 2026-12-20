@@ -1,4 +1,4 @@
-# Kids With the Greatest Number of Candies
+# Can Place Flowers
 
 **Difficulty:** Easy
 
