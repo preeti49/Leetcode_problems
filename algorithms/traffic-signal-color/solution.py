@@ -1,18 +1,16 @@
 class Solution(object):
-    def increasingTriplet(self, nums):
+    def trafficSignal(self, timer):
         """
-        :type nums: List[int]
-        :rtype: bool
+        :type timer: int
+        :rtype: str
         """
-        first = float('inf')
-        second = float('inf')
+        if timer ==0:
+            return "Green"
+        elif timer==30:
+            return "Orange"
+        elif 30<timer<=90:
+            return "Red"
+        else:
+            return "Invalid"
 
-        for n in nums:
-            if n <= first:
-                first = n
-            elif n <= second:
-                second = n
-            else:
-                return True
-
-        return False
+        
